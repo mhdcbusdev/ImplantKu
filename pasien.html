@@ -445,13 +445,7 @@ const KLINIK_LIST = [
 { nama: "Medikids Surabaya", nomor: "628118825531" }
 ];
 
-/* WatZap: jangan isi API key di file GitHub publik. Biarkan false dulu agar pakai WA manual. Auto WatZap sebaiknya lewat Apps Script/backend. */
-const WATZAP_CONFIG = {
-  enabled: false,
-  apiUrl: "PASTE_WATZAP_API_URL_DI_SINI",
-  apiKey: "PASTE_WATZAP_API_KEY_DI_SINI"
-};
-
+/* WA otomatis: Apps Script -> n8n -> WAHA (session CROMedikids). Watzap sudah dilepas. */
 
 /* Google Sheets Web App URL — isi setelah Apps Script di-deploy */
 const SHEET_CONFIG = {
@@ -708,7 +702,7 @@ function previewPatient(){
 function renderPatient(d){
   document.getElementById('ps-name').textContent=d.name||'Pasien';
   const ds=d.date?new Date(d.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'—';
-  const badge=d.payType==='asuransi'?'<span class="pay-badge badge-asuransi">Asuransi</span>':'<span class="pay-badge badge-pribadi">Pribadi</span>';
+  const badge=''; // label Asuransi/Pribadi tidak ditampilkan ke pasien
   document.getElementById('ps-meta').innerHTML=(d.doctor||'—')+' · '+ds+badge;
   document.getElementById('ps-nimplant').textContent=(d.teeth||[]).length;
   selTeeth=d.teeth||[];
@@ -832,23 +826,6 @@ function buildClinicMessage(data, url){
   ].join('\n');
 }
 
-async function sendWatZapMessage(phone, message){
-  if(!WATZAP_CONFIG.enabled || !WATZAP_CONFIG.apiUrl || WATZAP_CONFIG.apiUrl.includes('PASTE_')){
-    return { ok:false, reason:'WatZap belum disetting' };
-  }
-
-  // Format payload ini nanti bisa disesuaikan dengan dokumentasi WatZap MHDC.
-  const response = await fetch(WATZAP_CONFIG.apiUrl, {
-    method:'POST',
-    headers:{
-      'Content-Type':'application/json',
-      'Authorization':'Bearer '+WATZAP_CONFIG.apiKey
-    },
-    body:JSON.stringify({ phone, message })
-  });
-  return { ok:response.ok, status:response.status };
-}
-
 async function sendAutoWA(data, url){
   const patientPhone = cleanPhoneForWA(data.phone || '');
   const clinicPhone = cleanPhoneForWA(data.clinicPhone || '');
@@ -881,7 +858,7 @@ async function sendAutoWA(data, url){
   catatan: data.note || ''
 });
 
-alert('Link berhasil dibuat, data masuk Spreadsheet, dan WA diproses via WatZap.');
+alert('Link berhasil dibuat, data masuk Spreadsheet, dan WA dikirim otomatis dari nomor CRO.');
 return;
 }
 
@@ -922,7 +899,7 @@ function generateLink(){
 function renderPatient(d){
   document.getElementById('ps-name').textContent=d.name||'Pasien';
   const ds=d.date?new Date(d.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'—';
-  const badge=d.payType==='asuransi'?'<span class="pay-badge badge-asuransi">Asuransi</span>':'<span class="pay-badge badge-pribadi">Pribadi</span>';
+  const badge=''; // label Asuransi/Pribadi tidak ditampilkan ke pasien
   const clinicText = d.clinicName ? ' · '+d.clinicName : '';
   document.getElementById('ps-meta').innerHTML=(d.doctor||'—')+clinicText+' · '+ds+badge;
   document.getElementById('ps-nimplant').textContent=(d.teeth||[]).length;
