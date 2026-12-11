@@ -378,11 +378,12 @@ textarea.finput{resize:none;line-height:1.6;}
         <div>
           <select class="finput" id="tambahan-type-0" onchange="onTambahanChange(0)" style="font-size:12px;">
             <option value="">Tidak ada</option>
-            <option value="Bone graft Tipe 1|1600000">Bone graft Tipe 1 — Rp 1.600.000</option>
-            <option value="Bone graft Tipe 2|2350000">Bone graft Tipe 2 — Rp 2.350.000</option>
-            <option value="Membran Tipe 1|1600000">Membran Tipe 1 — Rp 1.600.000</option>
-            <option value="Membran Tipe 2|2350000">Membran Tipe 2 — Rp 2.350.000</option>
-            <option value="Membran Tipe 3|2650000">Membran Tipe 3 — Rp 2.650.000</option>
+            <option value="Bone graft Tipe 1|2500000">Bone graft Tipe 1 — Rp 2.500.000</option>
+            <option value="Bone graft Tipe 2|3250000">Bone graft Tipe 2 — Rp 3.250.000</option>
+            <option value="Bone graft Tipe 3|4000000">Bone graft Tipe 3 — Rp 4.000.000</option>
+            <option value="Membran Tipe 1|2500000">Membran Tipe 1 — Rp 2.500.000</option>
+            <option value="Membran Tipe 2|3250000">Membran Tipe 2 — Rp 3.250.000</option>
+            <option value="Membran Tipe 3|4000000">Membran Tipe 3 — Rp 4.000.000</option>
             <option value="Membran Kompleks|4500000">Membran Kompleks — Rp 4.500.000</option>
             <option value="Sinus lift|9850000">Sinus lift — Rp 9.850.000</option>
             <option value="Connective Tissue Graft|4750000">Connective Tissue Graft — Rp 4.750.000</option>
@@ -393,6 +394,7 @@ textarea.finput{resize:none;line-height:1.6;}
           </select>
         </div>
         <div id="tambahan-custom-wrap-0" style="display:none;">
+          <input class="finput" id="tambahan-custom-name-0" type="text" placeholder="Nama tindakan" oninput="calcTotal()" style="font-size:12px;margin-bottom:6px;"/>
           <input class="finput" id="tambahan-custom-price-0" type="number" placeholder="Masukkan harga" oninput="calcTotal()" style="font-size:12px;"/>
         </div>
       </div>
@@ -638,7 +640,9 @@ function getTambahanItems(){
     if(!sel||!sel.value)continue;
     if(sel.value==='custom|0'){
       const p=parseInt(document.getElementById('tambahan-custom-price-'+i)?.value)||0;
-      if(p>0)items.push({name:'Tindakan tambahan',price:p});
+      // tanda | dan : dipakai sebagai pemisah di sheet, jadi diganti supaya halaman pasien tidak rusak
+      const nm=(document.getElementById('tambahan-custom-name-'+i)?.value||'').replace(/[|:]/g,'-').trim();
+      if(p>0)items.push({name:nm||'Tindakan tambahan',price:p});
     } else {
       const parts=sel.value.split('|');
       const label=parts[0];
@@ -666,11 +670,12 @@ function addTambahan(){
   item.className='tambahan-item';item.id='tambahan-item-'+id;
   const opts=[
     ['','Tidak ada'],
-    ['Bone graft Tipe 1|1600000','Bone graft Tipe 1 — Rp 1.600.000'],
-    ['Bone graft Tipe 2|2350000','Bone graft Tipe 2 — Rp 2.350.000'],
-    ['Membran Tipe 1|1600000','Membran Tipe 1 — Rp 1.600.000'],
-    ['Membran Tipe 2|2350000','Membran Tipe 2 — Rp 2.350.000'],
-    ['Membran Tipe 3|2650000','Membran Tipe 3 — Rp 2.650.000'],
+    ['Bone graft Tipe 1|2500000','Bone graft Tipe 1 — Rp 2.500.000'],
+    ['Bone graft Tipe 2|3250000','Bone graft Tipe 2 — Rp 3.250.000'],
+    ['Bone graft Tipe 3|4000000','Bone graft Tipe 3 — Rp 4.000.000'],
+    ['Membran Tipe 1|2500000','Membran Tipe 1 — Rp 2.500.000'],
+    ['Membran Tipe 2|3250000','Membran Tipe 2 — Rp 3.250.000'],
+    ['Membran Tipe 3|4000000','Membran Tipe 3 — Rp 4.000.000'],
     ['Membran Kompleks|4500000','Membran Kompleks — Rp 4.500.000'],
     ['Sinus lift|9850000','Sinus lift — Rp 9.850.000'],
     ['Connective Tissue Graft|4750000','Connective Tissue Graft — Rp 4.750.000'],
@@ -683,6 +688,7 @@ function addTambahan(){
   item.innerHTML='<div class="two" style="margin-bottom:0;"><div>'
     +'<select class="finput" id="tambahan-type-'+id+'" onchange="onTambahanChange('+id+')" style="font-size:12px;">'+optsHtml+'</select>'
     +'</div><div id="tambahan-custom-wrap-'+id+'" style="display:none;">'
+    +'<input class="finput" id="tambahan-custom-name-'+id+'" type="text" placeholder="Nama tindakan" oninput="calcTotal()" style="font-size:12px;margin-bottom:6px;"/>'
     +'<input class="finput" id="tambahan-custom-price-'+id+'" type="number" placeholder="Masukkan harga" oninput="calcTotal()" style="font-size:12px;"/>'
     +'</div></div>'
     +'<button class="btn-add-row" style="margin-top:4px;background:none;color:var(--text3);font-size:11px;padding:2px 0;" onclick="delTambahan('+id+')">× Hapus baris ini</button>';
@@ -896,11 +902,12 @@ async function resetForm(){
     +'<div class="two" style="margin-bottom:0;"><div>'
     +'<select class="finput" id="tambahan-type-0" onchange="onTambahanChange(0)" style="font-size:12px;">'
     +'<option value="">Tidak ada</option>'
-    +'<option value="Bone graft Tipe 1|1600000">Bone graft Tipe 1 — Rp 1.600.000</option>'
-    +'<option value="Bone graft Tipe 2|2350000">Bone graft Tipe 2 — Rp 2.350.000</option>'
-    +'<option value="Membran Tipe 1|1600000">Membran Tipe 1 — Rp 1.600.000</option>'
-    +'<option value="Membran Tipe 2|2350000">Membran Tipe 2 — Rp 2.350.000</option>'
-    +'<option value="Membran Tipe 3|2650000">Membran Tipe 3 — Rp 2.650.000</option>'
+    +'<option value="Bone graft Tipe 1|2500000">Bone graft Tipe 1 — Rp 2.500.000</option>'
+    +'<option value="Bone graft Tipe 2|3250000">Bone graft Tipe 2 — Rp 3.250.000</option>'
+    +'<option value="Bone graft Tipe 3|4000000">Bone graft Tipe 3 — Rp 4.000.000</option>'
+    +'<option value="Membran Tipe 1|2500000">Membran Tipe 1 — Rp 2.500.000</option>'
+    +'<option value="Membran Tipe 2|3250000">Membran Tipe 2 — Rp 3.250.000</option>'
+    +'<option value="Membran Tipe 3|4000000">Membran Tipe 3 — Rp 4.000.000</option>'
     +'<option value="Membran Kompleks|4500000">Membran Kompleks — Rp 4.500.000</option>'
     +'<option value="Sinus lift|9850000">Sinus lift — Rp 9.850.000</option>'
     +'<option value="Connective Tissue Graft|4750000">Connective Tissue Graft — Rp 4.750.000</option>'
@@ -910,6 +917,7 @@ async function resetForm(){
     +'<option value="custom|0">Custom</option>'
     +'</select></div>'
     +'<div id="tambahan-custom-wrap-0" style="display:none;">'
+    +'<input class="finput" id="tambahan-custom-name-0" type="text" placeholder="Nama tindakan" oninput="calcTotal()" style="font-size:12px;margin-bottom:6px;"/>'
     +'<input class="finput" id="tambahan-custom-price-0" type="number" placeholder="Masukkan harga" oninput="calcTotal()" style="font-size:12px;"/>'
     +'</div></div></div>';
   tambahanCount=1;
