@@ -723,7 +723,7 @@ function calcTotal(){
 function renderPatient(d){
   document.getElementById('ps-name').textContent=d.name||'Pasien';
   const ds=d.date?new Date(d.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'—';
-  const badge=d.payType==='asuransi'?'<span class="pay-badge badge-asuransi">Asuransi</span>':'<span class="pay-badge badge-pribadi">Pribadi</span>';
+  const badge=''; // label Asuransi/Pribadi tidak ditampilkan ke pasien
   document.getElementById('ps-meta').innerHTML=(d.doctor||'—')+' · '+ds+badge;
   document.getElementById('ps-nimplant').textContent=(d.teeth||[]).length;
   selTeeth=d.teeth||[];
@@ -958,7 +958,7 @@ async function kirimWA(){
 function renderPatient(d){
   document.getElementById('ps-name').textContent=d.name||'Pasien';
   const ds=d.date?new Date(d.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'—';
-  const badge=d.payType==='asuransi'?'<span class="pay-badge badge-asuransi">Asuransi</span>':'<span class="pay-badge badge-pribadi">Pribadi</span>';
+  const badge=''; // label Asuransi/Pribadi tidak ditampilkan ke pasien
   const clinicText = d.clinicName ? ' · '+d.clinicName : '';
   document.getElementById('ps-meta').innerHTML=(d.doctor||'—')+clinicText+' · '+ds+badge;
   document.getElementById('ps-nimplant').textContent=(d.teeth||[]).length;
