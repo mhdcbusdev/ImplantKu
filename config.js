@@ -7,7 +7,7 @@
    ========================================================= */
 window.IMPLANTKU_CONFIG = {
   // URL Web App Apps Script (Deploy > Manage deployments)
-  WEB_APP_URL: "https://script.google.com/macros/s/AKfycbwYGB28KL6ZhgsOeowanwwtFS_zQZmoqGbs9VtxJvCqDEZn_r894dLVW8lkSCCrurEovg/exec",
+  WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyKjJRLz2_3kTBU0fXwwIeWG-xN1KCQGh2-15z4WRUTvmCapXL8GG5NIK-jBAF-toHNmw/exec",
 
   // Base link halaman pasien (biasanya tidak berubah)
   BASE_URL: "https://mhdcbusdev.github.io/ImplantKu/pasien.html",
