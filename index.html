@@ -947,7 +947,7 @@ async function kirimWA(){
     await saveAssessmentToSheet(window.LAST_DATA, window.LAST_PREVIEW_URL);
     window.LAST_SENT = true;
     if(btn){ btn.textContent = '✅ Terkirim ke Pasien & Klinik'; }
-    alert('✅ Estimasi tersimpan & dikirim otomatis ke WA pasien dan klinik.\n\nCek WA klinik: ada pesan "[Estimasi ImplantKu] ✅" = berhasil.\n\nBelum masuk dalam 5 menit? Hubungi BD Support 0851-7108-7351.');
+    alert('✅ Estimasi tersimpan & dikirim ke WA klinik dari nomor BD Support.\n\nCek WA klinik: ada pesan "[Estimasi ImplantKu Baru]" berisi link untuk mengirim ke pasien.\n\nBelum masuk dalam 5 menit? Hubungi BD Support 0851-7108-7351.');
   }catch(err){
     if(btn){ btn.disabled = false; btn.textContent = '✅ Kirim ke Pasien & Klinik'; }
     alert('Gagal mengirim: '+(err && err.message ? err.message : err));
