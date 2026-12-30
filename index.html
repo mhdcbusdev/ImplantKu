@@ -409,14 +409,15 @@ textarea.finput{resize:none;line-height:1.6;}
   <span style="font-size:12px;color:var(--text2);font-weight:700;">Grand total estimasi</span>
   <span style="font-size:17px;font-weight:800;color:var(--red);" id="grand-total">Rp 0</span>
 </div>
-</div><button class="btn-generate" onclick="generateLink()">✦ Generate Link Pasien</button><div class="link-box" id="link-result" style="display:none;">
+</div><div id="pengajuan-panel" style="margin-top:14px;border:1.5px dashed var(--border2);border-radius:10px;padding:12px;background:var(--white);"><div style="font-size:11px;font-weight:800;color:var(--navy);margin-bottom:8px;">📄 Data untuk Pengajuan (opsional)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="pj-dob" placeholder="Tanggal lahir" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;"><input id="pj-rm" placeholder="No rekam medis" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;"><input id="pj-asuransi" placeholder="Asuransi" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;"><input id="pj-nokartu" placeholder="No kartu" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;"><input id="pj-diagnosa" placeholder="Diagnosa" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;grid-column:1/-1;"></div><div style="font-size:9px;color:var(--text3);margin-top:7px;">Kosongkan bila tidak perlu — nanti tampil sebagai garis isian di PDF.</div><div style="font-size:11px;font-weight:800;color:var(--navy);margin:12px 0 4px;">🗓️ Timeline Tindakan (opsional)</div><div id="pj-timeline"></div><button type="button" onclick="addTimelineRow()" style="margin-top:7px;padding:7px 10px;border:1.5px dashed var(--border2);border-radius:8px;background:var(--white);color:var(--navy);font-weight:700;font-size:11px;cursor:pointer;font-family:var(--font);">+ Tambah baris timeline</button></div>
+<button class="btn-generate" onclick="generateLink()">✦ Generate Link Pasien</button><div class="link-box" id="link-result" style="display:none;">
 <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
   <div style="width:30px;height:30px;border-radius:50%;background:var(--red-light);border:.5px solid var(--red-border);display:flex;align-items:center;justify-content:center;color:var(--red);font-weight:800;flex-shrink:0;">✓</div>
-  <div><p style="font-size:13px;font-weight:800;color:var(--text);">Link estimasi pasien</p><p style="font-size:10px;color:var(--text3);margin-top:1px;">Klik Kirim → link otomatis terkirim ke WA pasien &amp; klinik</p></div>
+  <div><p style="font-size:13px;font-weight:800;color:var(--text);">Estimasi siap</p><p style="font-size:10px;color:var(--text3);margin-top:1px;">Cek lewat Preview, lalu klik Kirim untuk kirim ke WA pasien &amp; klinik</p></div>
 </div>
-<div class="link-url" id="link-display"></div>
+<div class="link-url" id="link-display" style="display:none;"></div>
 <button onclick="openPreview()" style="margin-top:10px;width:100%;padding:11px 14px;border:none;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">👁️ Preview</button>
-<div id="pengajuan-panel" style="margin-top:10px;border:1.5px dashed var(--border2);border-radius:10px;padding:12px;background:var(--white);"><div style="font-size:11px;font-weight:800;color:var(--navy);margin-bottom:8px;">📄 Data untuk Pengajuan (opsional)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="pj-dob" placeholder="Tanggal lahir" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;"><input id="pj-rm" placeholder="No rekam medis" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;"><input id="pj-asuransi" placeholder="Asuransi" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;"><input id="pj-nokartu" placeholder="No kartu" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;"><input id="pj-diagnosa" placeholder="Diagnosa" style="padding:9px 11px;border:1.5px solid var(--border2);border-radius:8px;font-size:12px;font-family:var(--font);width:100%;box-sizing:border-box;grid-column:1/-1;"></div><div style="font-size:9px;color:var(--text3);margin-top:7px;">Kosongkan bila tidak perlu — nanti tampil sebagai garis isian di PDF.</div><div style="font-size:11px;font-weight:800;color:var(--navy);margin:12px 0 4px;">🗓️ Timeline Tindakan (opsional)</div><div id="pj-timeline"></div><button type="button" onclick="addTimelineRow()" style="margin-top:7px;padding:7px 10px;border:1.5px dashed var(--border2);border-radius:8px;background:var(--white);color:var(--navy);font-weight:700;font-size:11px;cursor:pointer;font-family:var(--font);">+ Tambah baris timeline</button></div>
+<button onclick="previewPengajuan()" style="margin-top:8px;width:100%;padding:12px 14px;border:1.5px solid #835A39;border-radius:10px;background:var(--white);color:#835A39;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">👁️ Preview Pengajuan</button>
 <button onclick="downloadPengajuan()" style="margin-top:8px;width:100%;padding:12px 14px;border:none;border-radius:10px;background:#835A39;color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">📄 Unduh Pengajuan (PDF)</button>
 <button id="btn-kirim-wa" onclick="kirimWA()" style="margin-top:8px;width:100%;padding:12px 14px;border:none;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">✅ Kirim ke Pasien & Klinik</button>
 <p style="font-size:10px;color:var(--text3);margin-top:8px;text-align:center;">Cek lewat Preview dulu, pastikan No HP pasien benar, lalu klik Kirim.</p>
@@ -1090,7 +1091,7 @@ function _pjTimelineBody(){
   if(!seed()){ document.addEventListener('DOMContentLoaded', seed); window.addEventListener('load', seed); setTimeout(seed, 600); }
 })();
 function _pjHp(w){ w=String(w||'').replace(/\D/g,''); if(w.indexOf('62')===0) w='0'+w.slice(2); return w; }
-function downloadPengajuan(){
+function _buildPengajuanDoc(){
   var d = window.LAST_DATA;
   if(!d){ alert('Klik "\u2726 Generate Link Pasien" dulu ya, lalu Unduh Pengajuan.'); return; }
   if(!window.jspdf || !window.jspdf.jsPDF){ alert('Komponen PDF belum termuat. Pastikan ada internet lalu coba lagi.'); return; }
@@ -1182,7 +1183,13 @@ function downloadPengajuan(){
   doc.text(String(d.doctor || '(.............................)'), sx, y);
   doc.setLineWidth(0.3); doc.line(sx, y+1.5, sx+60, y+1.5);
   var safe = String(d.name||'Pasien').replace(/[^\w \-]/g,'').trim() || 'Pasien';
-  doc.save('Pengajuan Implant - ' + safe + '.pdf');
+  return { doc: doc, name: 'Pengajuan Implant - ' + safe + '.pdf' };
+}
+function downloadPengajuan(){ var r=_buildPengajuanDoc(); if(r){ r.doc.save(r.name); } }
+function previewPengajuan(){
+  var r=_buildPengajuanDoc(); if(!r) return;
+  try{ window.open(r.doc.output('bloburl'), '_blank'); }
+  catch(e){ try{ r.doc.save(r.name); }catch(e2){} }
 }
 
 </script>
