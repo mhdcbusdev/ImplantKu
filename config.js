@@ -22,6 +22,7 @@ window.IMPLANTKU_CONFIG = {
    Tambah/ubah alamat klinik di sini saja.
    ========================================================= */
 window.CLINIK_INFO = {
+  "Medikids Test": { alamat: "Komplek TNI AL, Jl. Tlk. Peleng No.A10, RT.4/RW.8, Ps. Minggu, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12520", telp: "", wa: "085171087351" },
   "MHDC Bulog": { alamat: "Gedung Bulog Corporate University, Jl. Kuningan Timur Blok M2 No. 5, Kel. Kuningan Timur, Kec. Setiabudi, Kota Adm. Jakarta Selatan, Prov. DKI Jakarta", telp: "0215210285", wa: "08111375531" },
   "MHDC Kalibata city": { alamat: "Mall Kalibata City Square, Lt. Ground, Unit G-419, Jl. TMP Kalibata No. 1, Desa/Kelurahan Rawajati, Kec. Pancoran, Kota Adm. Jakarta Selatan, Provinsi DKI Jakarta", telp: "02179160026", wa: "08119515531" },
   "MHDC Menara Sentraya": { alamat: "Gedung Menara Sentraya GF Unit B1 Jl. Iskandarsyah Raya No. 1A, Jakarta Selatan", telp: "02127881766", wa: "08118405531" },
